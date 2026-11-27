@@ -1,0 +1,13 @@
+[Unit]
+Description=ChromiumOS KMS console (frecon)
+After=systemd-udev-settle.service
+ConditionPathExists=/dev/dri/card0
+
+[Service]
+Type=forking
+PIDFile=/run/frecon/pid
+ExecStart=/usr/bin/frecon --daemon --enable-vt1 --enable-osc --enable-vts
+Restart=on-failure
+
+[Install]
+WantedBy=sysinit.target

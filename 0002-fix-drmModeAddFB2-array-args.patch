@@ -1,0 +1,18 @@
+--- a/fb.c
++++ b/fb.c
+@@ -51,10 +51,12 @@
+ 
+ 	fb->lock.map_offset = map_dumb.offset;
+ 
+-	uint32_t offset = 0;
++	uint32_t handles[4] = { create_dumb.handle, 0, 0, 0 };
++	uint32_t pitches[4] = { create_dumb.pitch, 0, 0, 0 };
++	uint32_t offsets[4] = { 0, 0, 0, 0 };
+ 	ret = drmModeAddFB2(fb->drm->fd, fb->drm->console_mode_info.hdisplay, fb->drm->console_mode_info.vdisplay,
+-			    DRM_FORMAT_XRGB8888, &create_dumb.handle,
+-			    &create_dumb.pitch, &offset, &fb->fb_id, 0);
++			    DRM_FORMAT_XRGB8888, handles,
++			    pitches, offsets, &fb->fb_id, 0);
+ 	if (ret) {
+ 		LOG(ERROR, "drmModeAddFB2 failed");
+ 		goto destroy_buffer;

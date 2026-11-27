@@ -1,0 +1,11 @@
+--- a/Makefile
++++ b/Makefile
+@@ -28,7 +28,7 @@
+ LDLIBS += $(PC_LIBS)
+ 
+ $(OUT)glyphs.h: $(SRC)/font_to_c.py $(SRC)/ter-u16n.bdf
+-	$(SRC)/font_to_c $(SRC)/ter-u16n.bdf $(OUT)glyphs.h
++	python3 $(SRC)/font_to_c.py $(SRC)/ter-u16n.bdf $(OUT)glyphs.h
+ 
+ font.o.depends: $(OUT)glyphs.h
+ 

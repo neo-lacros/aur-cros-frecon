@@ -1,0 +1,27 @@
+pkgbase = cros-frecon
+	pkgdesc = ChromiumOS KMS console (frecon)
+	pkgver = 0.0.1
+	pkgrel = 1
+	url = https://chromium.googlesource.com/chromiumos/platform/frecon
+	arch = x86_64
+	license = BSD-3-Clause
+	makedepends = git
+	makedepends = python
+	makedepends = pkgconf
+	depends = libdrm
+	depends = libpng
+	depends = dbus
+	depends = systemd-libs
+	depends = libtsm
+	source = frecon::git+https://chromium.googlesource.com/chromiumos/platform/frecon#branch=main
+	source = 0001-fix-font-to-c-invocation.patch
+	source = 0002-fix-drmModeAddFB2-array-args.patch
+	source = 0003-fix-libtsm4-callback-signatures.patch
+	source = cros-frecon.service
+	sha256sums = SKIP
+	sha256sums = 7167f2e0f3a97bac9e6b23f7e955b45f7d5ecce1fe10494a6bfa180e76ed486c
+	sha256sums = 4ee8b2b46afb592607935950a2a53390d178602a1e111f69c6a7775183af7f81
+	sha256sums = 93287d4701ce3ae5af4d78c78ca5d288fbee829ba7c4ee1eed97b09521e0fa95
+	sha256sums = b6f3a6964d7cb431e20fc1309e857943c1a7dc789e5c55b41e5fc6e32bf88296
+
+pkgname = cros-frecon
